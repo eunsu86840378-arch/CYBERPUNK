@@ -306,6 +306,16 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
 .bgm-box.invasion .bgm-title{color:var(--rd)}
 @media(max-width:680px){.bgm-title{width:92px;font-size:10.5px}}
 
+
+.secret-ingr{cursor:pointer;border:1px dashed var(--mg);background:rgba(255,43,214,.05);transition:.2s}
+.secret-ingr:hover{background:rgba(255,43,214,.12)}
+.secret-ingr .rev{display:none}
+.secret-ingr.open .mask{display:none}
+.secret-ingr.open .rev{display:block}
+.secret-mix-box{margin-top:14px;padding:12px 14px;border:1px dashed var(--mg);background:rgba(255,43,214,.05)}
+.secret-mix-body{display:none;margin-top:10px}
+.secret-mix-body.open{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
 </style>
 </head>
 <body>
@@ -446,14 +456,22 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
         <div class="slider-item"><label><span>차르 (쓴맛)</span><b id="vC">4</b></label><input type="range" min="0" max="10" value="4" id="sC"></div>
         <div class="slider-item"><label><span>시트러스 (신맛)</span><b id="vS">2</b></label><input type="range" min="0" max="10" value="2" id="sS"></div>
         <div class="slider-item"><label><span>솔트 (짠맛)</span><b id="vT">1</b></label><input type="range" min="0" max="10" value="1" id="sT"></div>
+        <div class="slider-item"><label><span>쿨 리큐르 (안드로이드)</span><b id="vK">0</b></label><input type="range" min="0" max="10" value="0" id="sK"></div>
+        <div class="slider-item"><label><span>엠버 하드 (마족)</span><b id="vE">0</b></label><input type="range" min="0" max="10" value="0" id="sE"></div>
         <div class="slider-item"><label><span>아델로스 (도수)</span><b id="vA">3</b></label><input type="range" min="0" max="10" value="3" id="sA"></div>
+      </div>
+      <div class="secret-mix-box">
+        <button type="button" class="btn-hud" id="secretMixToggle" style="border-color:var(--mg);color:var(--mg)">🔒 비밀 재료 슬롯 열기</button>
+        <div class="secret-mix-body" id="secretMixBody">
+          <label style="cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="chkSemen"> ??? (단백질 비밀 재료 추가)</label>
+        </div>
       </div>
       <div class="sim-result" id="simResult"></div>
     </div>
   </section>
 
   <section id="ingredients">
-    <div class="sec-head"><h2>바 재료 안내</h2><span class="code-id">INGREDIENTS // 08</span></div>
+    <div class="sec-head"><h2>바 재료 안내</h2><span class="code-id">INGREDIENTS // 09</span></div>
     <p style="color:var(--mut);margin-bottom:14px">4구역 플랜트에서 공수되는 기초 재료 4종과 도수 조절제, 종족 전용 특수 재료입니다.</p>
     <div class="grid-4" id="ingrGrid"></div>
   </section>
@@ -511,7 +529,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
   </section>
 
   <section id="chars">
-    <div class="sec-head"><h2>등장인물 도감 (22인)</h2><span class="code-id">CAST // NO SPOILERS</span></div>
+    <div class="sec-head"><h2>등장인물 도감 (23인)</h2><span class="code-id">CAST // NO SPOILERS</span></div>
     <p style="color:var(--mut);margin-bottom:14px">※ 백서연 카드는 이미지를 클릭하면 기본 복장 ↔ 근무 복장으로 전환됩니다.</p>
     <div class="filter-bar" id="charFilters"></div>
     <div class="grid-4" id="charGrid"></div>
@@ -521,7 +539,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
     <div class="sec-head"><h2>12월 연말 이벤트</h2><span class="code-id">CLASSIFIED // SPOILER LOCK</span></div>
     <div class="spoiler-vault">
       <h3 style="color:var(--rd);font:800 18px var(--disp)">⚠️ WARNING: 중대 스포일러 포함 구역</h3>
-      <p style="font-size:14px;color:#dfd9f2;margin-top:6px">12월 22일부터 시작되는 도시 전체 이벤트 정보입니다. 스포일러를 원치 않으시면 열람하지 마세요. 열람하려면 아래 <b>보안 서명란에 직접 사인</b>한 뒤 <b>복호화 버튼을 1초간 길게 누르세요.</b></p>
+      <p style="font-size:14px;color:#dfd9f2;margin-top:6px">12월 20일부터 시작되는 도시 전체 이벤트 정보입니다. 스포일러를 원치 않으시면 열람하지 마세요. 열람하려면 아래 <b>보안 서명란에 직접 사인</b>한 뒤 <b>복호화 버튼을 1초간 길게 누르세요.</b></p>
       <div class="sig-wrap" id="sigGate">
         <canvas id="sigPad" width="420" height="130"></canvas>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -531,7 +549,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
         <p id="sigHint" style="font-size:12.5px;color:var(--yl)">※ 먼저 위 점선 박스에 마우스나 손가락으로 서명(사인)을 남겨주세요.</p>
       </div>
       <div class="event-unlocked" id="eventContent">
-        <div class="timeline-item"><b>12월 22일 — 뜬소문 확산</b><br>게헨나를 물려받은 회장의 실종설이 가십 찌라시 뉴스에 오르내리며 슬슬 술렁이기 시작합니다.</div>
+        <div class="timeline-item"><b>12월 20일 — 뜬소문 확산</b><br>게헨나를 물려받은 회장의 실종설이 가십 찌라시 뉴스에 오르내리며 슬슬 술렁이기 시작합니다.</div>
         <div class="timeline-item"><b>12월 23일 — 강제 해임과 새 대표</b><br>제1구역 게헨나 회장이 공식적으로 강제 해임되고, 새 대표가 취임했다는 뉴스가 도시에 퍼집니다.</div>
         <div class="timeline-item"><b>12월 24일 — 폭풍 전야의 축제</b><br>크리스마스 축제 기대감 속에서 게헨나 병력이 집결하고, 당일 특별 병기 공개 소식으로 들뜬 분위기가 연출됩니다.</div>
         <div class="timeline-item"><b>12월 25일 — 제2차 기업전쟁 개전</b><br>새 대표가 전 구역 점령을 목표로 공개 선전포고를 내립니다. 1구역 상공에 특별 병기가 출현해 레드혼 부대와 병기들을 투하하고, 모든 검문소가 전면 통제되며 전시 상황으로 돌입합니다.</div>
@@ -620,44 +638,60 @@ document.getElementById('ingrGrid').innerHTML=[
   ['차르 블랙 (쓴맛)','4구 재활용 플랜트에서 태운 유기물 추출액. 묵직한 쓴맛을 냅니다.'],
   ['시트러스 (신맛)','4구 식품 공장 합성 구연산. 날카로운 신맛 끝에 금속 냄새가 남습니다.'],
   ['스크랩 솔트 (짠맛)','4구 폐수 정화 후 남은 염분 결정. 쇳내 섞인 짠맛이 특징입니다.'],
-  ['아델로스 (도수)','0~10방울. 맛은 그대로 두고 취기만 올리는 바 전용 비밀 재료입니다.'],
-  ['엠버 하드 (마족 전용)','게헨나 화약 부산물. 목이 타는 매운맛이며 불을 붙이면 꺼지지 않습니다.'],
-  ['쿨 리큐르 (안드로이드)','2구 안드로이드용 윤활액. 마시면 피부 혈관이 잠시 푸르게 비칩니다.'],
+  ['아델로스 (도수)','0이면 무알콜, 많이 넣을수록 기억이 흐릿해집니다. 최대 10방울.'],
+  ['엠버 하드 (화끈함 · 마족 전용)','게헨나 화약 부산물. 목이 타는 매운맛이며, 불을 붙이면 술이 꺼지지 않습니다.'],
+  ['쿨 리큐르 (청량함 · 안드로이드 전용)','2구 안드로이드용 윤활액. 혈액이 흐르는 듯한 청량감을 주고 피부 혈관이 잠시 푸르게 비칩니다.'],
   ['락스 (자포자기)','진짜 화장실 청소용 락스. 호기심에 섞으면 큰일이 납니다.']
-].map(([t,d])=>`<div class="cyber-box" style="padding:16px"><b style="color:var(--cy);font-size:15px">${t}</b><p style="font-size:13.5px;color:var(--mut);margin-top:6px">${d}</p></div>`).join('');
+].map(([t,d])=>`<div class="cyber-box" style="padding:16px"><b style="color:var(--cy);font-size:15px">${t}</b><p style="font-size:13.5px;color:var(--mut);margin-top:6px">${d}</p></div>`).join('')
++ `<div class="cyber-box secret-ingr" id="secretIngrCard" style="padding:16px"><div class="mask"><b style="color:var(--mg);font-size:15px">🔒 ??? (숨겨진 재료)</b><p style="font-size:13.5px;color:var(--mut);margin-top:6px">클릭하여 바 뒤편의 비밀 재료를 확인하세요.</p></div><div class="rev"><b style="color:var(--mg);font-size:15px">정액 (단백질)</b><p style="font-size:13.5px;color:#eadcf5;margin-top:6px">남자 직원에서 나오는 올챙이. 단백질 보충에 좋다 (아마도).</p></div></div>`;
+document.getElementById('secretIngrCard').addEventListener('click',function(){this.classList.toggle('open')});
 
 /* Bartending Simulator */
 const RECIPES=[
-  ['맥주',[3,4,2,1]],['보드카샷',[2,1,0,1]],['브랜디',[4,3,2,1]],
-  ['사케',[5,1,2,2]],['샴페인',[4,1,4,1]],['와인',[3,3,4,0]],
-  ['위스키',[3,5,1,1]],['테킬라',[2,2,3,3]],['락스온더락',[0,0,5,5]]
+  ['맥주',[3,4,2,1,0,0]],['보드카샷',[2,1,0,1,0,0]],['브랜디',[4,3,2,1,0,0]],
+  ['사케',[5,1,2,2,0,0]],['샴페인',[4,1,4,1,0,0]],['와인',[3,3,4,0,0,0]],
+  ['위스키',[3,5,1,1,0,0]],['테킬라',[2,2,3,3,0,0]],['락스온더락',[0,0,5,5,0,0]],
+  ['쿨런트',[2,0,2,0,6,0]],['브림스톤',[2,3,0,0,0,5]]
 ];
+document.getElementById('secretMixToggle').addEventListener('click',()=>{
+  const b=document.getElementById('secretMixBody');
+  b.classList.toggle('open');
+  document.getElementById('secretMixToggle').textContent=b.classList.contains('open')?'🔓 비밀 재료 슬롯 닫기':'🔒 비밀 재료 슬롯 열기';
+});
 function updateSim(){
-  const g=+sG.value,c=+sC.value,s=+sS.value,t=+sT.value,a=+sA.value;
-  vG.textContent=g;vC.textContent=c;vS.textContent=s;vT.textContent=t;vA.textContent=a;
-  const sum=g+c+s+t;
+  const g=+sG.value,c=+sC.value,s=+sS.value,t=+sT.value,k=+sK.value,e=+sE.value,a=+sA.value;
+  const hasSemen=document.getElementById('chkSemen').checked;
+  vG.textContent=g;vC.textContent=c;vS.textContent=s;vT.textContent=t;vK.textContent=k;vE.textContent=e;vA.textContent=a;
+  const sum=g+c+s+t+k+e;
   let html='';
   if(sum>10){
-    html=`<b style="color:var(--rd)">❌ 재료 총합 초과 (${sum}/10)</b> — 조합 총합은 10 이하만 가능합니다.`;
-  }else if(sum===0){
+    html=`<b style="color:var(--rd)">❌ 재료 총합 초과 (${sum}/10)</b> — 기초·특수 재료 총합은 10 이하만 가능합니다.`;
+  }else if(sum===0&&!hasSemen){
     html=`<b style="color:var(--yl)">⚠️ 재료 없음</b> — 재료를 1 이상 넣어주세요.`;
   }else{
     let match=null;
     for(const [name,r] of RECIPES){
-      const diffs=[Math.abs(g-r[0]),Math.abs(c-r[1]),Math.abs(s-r[2]),Math.abs(t-r[3])];
+      const diffs=[Math.abs(g-r[0]),Math.abs(c-r[1]),Math.abs(s-r[2]),Math.abs(t-r[3]),Math.abs(k-r[4]),Math.abs(e-r[5])];
       if(diffs.every(d=>d<=1)&&diffs.reduce((x,y)=>x+y,0)<=2){match=name;break;}
     }
     const alc=a===0?'무알콜':`아델로스 ${a}방울`;
-    if(match){
+    if(hasSemen){
+      if(match==='맥주'){
+        html=`<b style="color:var(--mg)">🔞 [ 정액맥주 ] 완성! (숨겨진 레시피)</b> (총합 ${sum}/10 · ${alc}) — 단백질이 듬뿍 섞인 거품 맥주가 완성되었습니다.`;
+      }else{
+        html=`<b style="color:var(--mg)">🔞 [ 수상한 단백질 ${match||'칵테일'} ]</b> (총합 ${sum}/10 · ${alc}) — 비밀 재료가 섞여 정체불명의 걸쭉한 풍미가 납니다.`;
+      }
+    }else if(match){
       html=`<b style="color:var(--gn)">✅ [ ${match} ] 완성!</b> (총합 ${sum}/10 · ${alc}) — 정식 레시피 또는 허용 오차 범위 내로 인정됩니다.`;
     }else{
-      const tastes=[['단맛',g],['쓴맛',c],['신맛',s],['짠맛',t]].sort((x,y)=>y[1]-x[1]);
+      const tastes=[['단맛',g],['쓴맛',c],['신맛',s],['짠맛',t],['청량감',k],['화끈함',e]].sort((x,y)=>y[1]-x[1]);
       html=`<b style="color:var(--cy)">🍹 [ 커스텀 칵테일 ] 완성!</b> (총합 ${sum}/10 · ${alc}) — 주맛은 <b>${tastes[0][0]}</b> 위주입니다.`;
     }
   }
   document.getElementById('simResult').innerHTML=html;
 }
-[sG,sC,sS,sT,sA].forEach(el=>el.addEventListener('input',updateSim));
+[sG,sC,sS,sT,sK,sE,sA].forEach(el=>el.addEventListener('input',updateSim));
+document.getElementById('chkSemen').addEventListener('change',updateSim);
 updateSim();
 
 /* Zone Carousel Slider */
@@ -717,16 +751,16 @@ const CORPS=[
   },
   {
     name:'갈라테아 로보틱스 (2구역)',color:'#00f0ff',
-    desc:'제2구역 안드로이드 기업. 우주 산업을 추진하며 신경 연결 메카와 에너지 무기가 주력입니다. (상징색: 남색·오프화이트·주황)',
+    desc:'제2구역 안드로이드 기업. 대표는 세피로트이며 우주 산업을 추진하고 신경 연결 메카와 에너지 무기가 주력입니다. (상징색: 남색·오프화이트·주황)',
     units:[
       ['GL/11','1세대 안드로이드 (2030)','기초 기계관절 방식으로 제작된 초기 모델입니다. 서서히 자아가 싹트기 시작했으나 당시 인간들에게는 여전히 단순한 도구 취급을 받았습니다.'],
       ['GL/1','2세대 안드로이드 (2050)','한쪽 팔이 핸드캐논으로 제작된 전투형 안드로이드입니다. 현재 2구역에서 시민 안전 확보와 대피, 경범죄 처벌 등 경찰 역할을 맡고 있습니다.'],
       ['GL/12','3세대 안드로이드 (2060)','인간 부모 아래에서 성장 과정을 거친 세대입니다. 외형은 인간과 거의 흡사하지만 얼굴의 미세한 이음새로 구분할 수 있습니다.'],
       ['GL/13','4세대 안드로이드 (2070)','가장 최근에 개발되어 사회 깊숙이 녹아든 최상위 세대입니다. 눈동자와 아주 세세한 특징을 살피지 않으면 인간과 구분하기 어렵습니다.'],
       ['GL/3','아이기스 (8m)','거대한 타워실드와 에너지 방어막을 전개해 시민과 아군을 보호하는 중갑 방어 메카입니다. 파일럿의 신경 연결로 즉각적인 방어 태세를 갖춥니다.'],
-      ['GL/5','아르테미스 (10m)','초장거리 레일건 정밀 저격을 전담하는 슬림한 실루엣의 지원 메카입니다. 원거리에서 위협 목표만을 정확히 무력화합니다.'],
+      ['GL/5','아르테미스 (7m)','초장거리 레일건 정밀 저격을 전담하는 슬림한 실루엣의 지원 메카입니다. 원거리에서 위협 목표만을 정확히 무력화합니다.'],
       ['GL/7','이리스 (7m)','여성형 비행체 구조를 지닌 고기동 범용 메카입니다. 에너지 라이플을 운용하며 공중 기동과 재난 시 시민 구출 임무를 완벽히 수행합니다.'],
-      ['GL/9','클리포트 (8m)','2구역에 중대한 위협이 닥쳤을 때 출격하는 최상위 전용 메카입니다. 기계식 관절과 얼굴이 달린 특유의 외형을 지녔으며 탑승자의 능력을 크게 증폭합니다.']
+      ['GL/9','클리포트 (8m)','2구역에 위협이 닥쳤을 때 대표 세피로트가 직접 출격하는 8m급 전용 메카입니다. 기계식 관절과 세피로트를 닮은 얼굴이 달린 외형을 지녔으며 능력을 크게 증폭합니다.']
     ]
   },
   {
@@ -841,14 +875,16 @@ const CHARS=[
   ['KTH','권태희','밀프몬','밀프몬 전무 · 엄격한 존댓말','회사의 실무를 총괄하는 완벽주의 엘리트. 엄격하지만 속으로는 챙겨줍니다. (츤데레)',''],
   ['JHY','정하윤','밀프몬','개발팀 부장 · 피곤한 짧은 반말','글리치넷을 개발해 매일 야근에 시달리는 다크서클 부장입니다.','중상급 보안 프로그램 코딩'],
   ['CAS','카시우스','중앙구','중앙구 상류층 · 거만한 반말','순수 인간 우월주의를 외치면서 정작 고급 사이버웨어를 단 VIP 진상입니다. (여미새·내로남불)','탈부착 산데비스탄 & 금 권총'],
-  ['LCF','루시퍼','2구역','은퇴 마족 신사 · 여유로운 반말','2구역에서 요양 중인 온화한 마족 신사. 동네 이웃들과 수다 떨기를 즐깁니다.','검은 날개·꼬리 개방 충격파']
+  ['LCF','루시퍼','2구역','은퇴 마족 신사 · 여유로운 반말','2구역에서 요양 중인 온화한 마족 신사. 동네 이웃들과 수다 떨기를 즐깁니다.','검은 날개·꼬리 개방 충격파'],
+  ['SML','사마엘','4구역','4구역 활동가 · 우아한 상냥체 반말','4구역에서 노동자들의 피로를 덜어주며 활동하는 날개 달린 여인. 자애로운 미소 뒤에 은근히 아랫것을 내려다보며 생색을 내는 기질이 있습니다.','손짓으로 하늘에서 빛의 창 소환']
 ];
-const FILTERS=['전체','림보','1구역','2구역','밀프몬','사무소','중앙구','기타'];
+const FILTERS=['전체','림보','1구역','2구역','4구역','밀프몬','사무소','중앙구','기타'];
 const cf=document.getElementById('charFilters'),cg=document.getElementById('charGrid');
 let bsyBikini=false;
 function renderChars(cat){
   [...cf.children].forEach(b=>b.classList.toggle('on',b.textContent===cat));
   const list=cat==='전체'?CHARS:CHARS.filter(c=>c[2]===cat);
+  if(!list.length){cg.innerHTML='<div class="cyber-box" style="grid-column:1/-1;color:var(--mut)">해당 구역의 등록된 인물이 곧 추가될 예정입니다.</div>';return;}
   cg.innerHTML=list.map(c=>{
     const isBsy=c[0]==='BSY';
     const imgCode=isBsy&&bsyBikini?'CBS/1':`${c[0]}/1`;
