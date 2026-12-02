@@ -530,7 +530,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:34px 16px;bor
 
   <section id="chars">
     <div class="sec-head"><h2>등장인물 도감 (23인)</h2><span class="code-id">CAST // NO SPOILERS</span></div>
-    <p style="color:var(--mut);margin-bottom:14px">※ 백서연 카드는 이미지를 클릭하면 기본 복장 ↔ 근무 복장으로 전환됩니다.</p>
+    <p style="color:var(--mut);margin-bottom:14px">※ 백서연·루시엘라·트론 카드는 이미지를 클릭하면 상태/복장이 전환됩니다.</p>
     <div class="filter-bar" id="charFilters"></div>
     <div class="grid-4" id="charGrid"></div>
   </section>
@@ -880,31 +880,58 @@ const CHARS=[
 ];
 const FILTERS=['전체','림보','1구역','2구역','4구역','밀프몬','사무소','중앙구','기타'];
 const cf=document.getElementById('charFilters'),cg=document.getElementById('charGrid');
-let bsyBikini=false;
+let bsyBikini=false,lclAwake=false,trnAwake=false;
 function renderChars(cat){
   [...cf.children].forEach(b=>b.classList.toggle('on',b.textContent===cat));
   const list=cat==='전체'?CHARS:CHARS.filter(c=>c[2]===cat);
   if(!list.length){cg.innerHTML='<div class="cyber-box" style="grid-column:1/-1;color:var(--mut)">해당 구역의 등록된 인물이 곧 추가될 예정입니다.</div>';return;}
   cg.innerHTML=list.map(c=>{
-    const isBsy=c[0]==='BSY';
-    const imgCode=isBsy&&bsyBikini?'CBS/1':`${c[0]}/1`;
-    const badge=isBsy?`<span class="outfit-badge">${bsyBikini?'👙 근무복(클릭 전환)':'🧥 기본복(클릭 전환)'}</span>`:'';
-    const abilHtml=c[5]?`<div class="abil"><b>능력 · 기술:</b> ${c[5]}</div>`:'';
+    const id=c[0];
+    const isBsy=id==='BSY',isLcl=id==='LCL',isTrn=id==='TRN';
+    const toggleable=isBsy||isLcl||isTrn;
+    let imgCode=`${id}/1`,name=c[1],role=c[3],desc=c[4],abil=c[5],badge='',picId='';
+    if(isBsy){
+      picId='bsyPic';
+      if(bsyBikini) imgCode='CBS/1';
+      badge=`<span class="outfit-badge">${bsyBikini?'👙 근무복(클릭 전환)':'🧥 기본복(클릭 전환)'}</span>`;
+    }else if(isLcl){
+      picId='lclPic';
+      if(lclAwake){
+        imgCode='ALC/1';
+        role='반마족 반천사 · 상냥하지만 오만한 하대';
+        desc='게헨나 전(前) 회장 루시퍼와 대천사 사마엘 사이에서 태어난 하프. 아버지 루시퍼가 은퇴하며 회사(게헨나 인더스트리)를 승계했으나 지지층이 없어 12월 즈음 모든 재산을 잃고 길거리를 떠돌며 노숙하고 있습니다.';
+        abil='매우 강력한 암흑 구체 여러 개 발사';
+      }
+      badge=`<span class="outfit-badge">${lclAwake?'😈 각성(클릭 전환)':'✨ 기본(클릭 전환)'}</span>`;
+    }else if(isTrn){
+      picId='trnPic';
+      if(trnAwake){
+        imgCode='MTT/1';
+        name='메타트론';
+        role='대천사 · 신의 대리인';
+        desc='인간의 믿음을 시험하러 지상에 강림했다가 교통사고로 기억과 권능을 잃고 반쪽 이름만 남은 대천사. 중대한 일이 생기면 각성해 기억을 되찾습니다.';
+        abil='불타는 창으로 꿰뚫으며 불기둥 소환';
+      }
+      badge=`<span class="outfit-badge">${trnAwake?'👼 메타트론(클릭 전환)':'🍸 기본(클릭 전환)'}</span>`;
+    }
+    const abilHtml=abil?`<div class="abil"><b>능력 · 기술:</b> ${abil}</div>`:'';
     return `
     <div class="char-card">
-      <div class="pic ${isBsy?'toggleable':''}" ${isBsy?'id="bsyPic"':''}>${imgTag(imgCode,c[1])}${badge}</div>
+      <div class="pic ${toggleable?'toggleable':''}" ${picId?`id="${picId}"`:''}>${imgTag(imgCode,name)}${badge}</div>
       <div class="info">
-        <h4>${c[1]} <span style="font-size:11px;color:var(--yl)">[${c[2]}]</span></h4>
-        <div class="role">${c[3]}</div>
-        <p>${c[4]}</p>
+        <h4>${name} <span style="font-size:11px;color:var(--yl)">[${c[2]}]</span></h4>
+        <div class="role">${role}</div>
+        <p>${desc}</p>
         ${abilHtml}
       </div>
     </div>`;
   }).join('');
   const bsyEl=document.getElementById('bsyPic');
-  if(bsyEl){
-    bsyEl.onclick=()=>{bsyBikini=!bsyBikini;renderChars(cat)};
-  }
+  if(bsyEl) bsyEl.onclick=()=>{bsyBikini=!bsyBikini;renderChars(cat)};
+  const lclEl=document.getElementById('lclPic');
+  if(lclEl) lclEl.onclick=()=>{lclAwake=!lclAwake;renderChars(cat)};
+  const trnEl=document.getElementById('trnPic');
+  if(trnEl) trnEl.onclick=()=>{trnAwake=!trnAwake;renderChars(cat)};
 }
 FILTERS.forEach(f=>{
   const b=document.createElement('button');b.className='tab-btn';b.textContent=f;
